@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chote Sitare — Bachon Ki Padhai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board-green:#1f4d3d;
+    --board-green-light:#2c6952;
+    --chalk-white:#f7f3e9;
+    --sun-yellow:#ffc93c;
+    --coral:#ff6b6b;
+    --sky:#4ecdc4;
+    --grape:#a66cff;
+    --tangerine:#ff9f43;
+    --wood:#8a5a3c;
+    --wood-dark:#6e4630;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Quicksand',sans-serif;
+    background:var(--board-green);
+    color:var(--chalk-white);
+    min-height:100vh;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,0.03) 0, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.03) 0, transparent 40%);
+  }
+  h1,h2,h3,.display{
+    font-family:'Baloo 2', cursive;
+  }
+
+  /* ---------- Header / Wooden frame ---------- */
+  .frame-top{
+    background:linear-gradient(180deg, var(--wood) 0%, var(--wood-dark) 100%);
+    padding:18px 16px 26px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.35);
+    position:relative;
+    z-index:5;
+  }
+  .frame-top::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:-10px;
+    height:10px;
+    background:repeating-linear-gradient(90deg, #5b3a26 0 14px, #6e4630 14px 28px);
+  }
+  .lang-toggle{
+    position:absolute;
+    top:14px;
+    right:16px;
+    font-family:'Baloo 2',cursive;
+    font-size:14px;
+    font-weight:700;
+    background:var(--sun-yellow);
+    color:var(--board-green);
+    border:none;
+    border-radius:50px;
+    padding:8px 16px;
+    cursor:pointer;
+    box-shadow:0 4px 0 rgba(0,0,0,0.2);
+    transition:transform 0.15s ease;
+    z-index:6;
+  }
+  .lang-toggle:hover{transform:translateY(-2px);}
+  .lang-toggle:active{transform:translateY(1px);}
+  .lang-toggle:focus-visible{outline:3px solid var(--chalk-white); outline-offset:2px;}
+  .lang-flag{font-size:14px;}
+  .title-wrap{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .chalk-title{
+    font-size:clamp(28px,5vw,46px);
+    color:var(--chalk-white);
+    text-shadow:0 2px 0 rgba(0,0,0,0.25);
+    margin:0;
+    letter-spacing:0.5px;
+  }
+  .chalk-title .star{color:var(--sun-yellow);}
+  .subtitle{
+    margin:6px 0 0;
+    font-size:clamp(13px,2.2vw,17px);
+    color:#e8e2cf;
+    font-weight:600;
+  }
+
+  /* ---------- Tabs / Nav ---------- */
+  nav.tabs{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    padding:18px 12px;
+    position:sticky;
+    top:0;
+    background:var(--board-green);
+    z-index:10;
+    border-bottom:2px dashed rgba(247,243,233,0.18);
+  }
+  .tab-btn{
+    font-family:'Baloo 2',cursive;
+    font-size:16px;
+    padding:10px 22px;
+    border-radius:50px;
+    border:3px solid transparent;
+    cursor:pointer;
+    color:var(--board-green);
+    background:var(--chalk-white);
+    font-weight:700;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow:0 4px 0 rgba(0,0,0,0.2);
+  }
+  .tab-btn:hover{transform:translateY(-2px);}
+  .tab-btn:active{transform:translateY(1px); box-shadow:0 1px 0 rgba(0,0,0,0.2);}
+  .tab-btn.active{
+    background:var(--sun-yellow);
+    border-color:#e0a800;
+  }
+  .tab-btn:focus-visible{outline:3px solid var(--sky); outline-offset:2px;}
+
+  main{max-width:1100px; margin:0 auto; padding:10px 18px 70px;}
+  section{display:none;}
+  section.active{display:block; animation:fadeIn 0.35s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  .section-head{
+    text-align:center;
+    margin:18px 0 26px;
+  }
+  .section-head h2{
+    font-size:clamp(24px,4vw,34px);
+    margin:0 0 6px;
+    color:var(--sun-yellow);
+  }
+  .section-head p{margin:0; color:#cfe8df; font-weight:600;}
+
+  /* ---------- Progress stars ---------- */
+  .progress-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .progress-pill{
+    background:rgba(0,0,0,0.2);
+    border:2px solid rgba(255,255,255,0.15);
+    border-radius:50px;
+    padding:8px 18px;
+    font-weight:700;
+    font-size:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .progress-pill .star{color:var(--sun-yellow); font-size:18px;}
+
+  /* ---------- Alphabet grid ---------- */
+  .alpha-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(120px,1fr));
+    gap:14px;
+  }
+  .card{
+    background:var(--chalk-white);
+    color:var(--board-green);
+    border-radius:18px;
+    padding:14px 10px 12px;
+    text-align:center;
+    cursor:pointer;
+    border:3px solid transparent;
+    position:relative;
+    transition:transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow:0 6px 0 rgba(0,0,0,0.18);
+    user-select:none;
+  }
+  .card:hover{transform:translateY(-4px) scale(1.03);}
+  .card:active{transform:translateY(1px) scale(0.98);}
+  .card.learned{border-color:var(--sun-yellow);}
+  .card.learned::before{
+    content:"★";
+    position:absolute;
+    top:4px; right:8px;
+    color:var(--sun-yellow);
+    font-size:14px;
+  }
+  .card .letter{
+    font-family:'Baloo 2',cursive;
+    font-size:38px;
+    font-weight:800;
+    line-height:1;
+    margin-bottom:4px;
+  }
+  .card .emoji{font-size:34px; line-height:1; margin:4px 0;}
+  .card .word{
+    font-weight:700;
+    font-size:13px;
+    color:var(--coral);
+  }
+  .card:focus-visible{outline:3px solid var(--grape); outline-offset:2px;}
+
+  /* ---------- Speak-along big stage ---------- */
+  .stage{
+    background:rgba(0,0,0,0.18);
+    border:3px dashed rgba(255,255,255,0.2);
+    border-radius:24px;
+    padding:26px;
+    text-align:center;
+    margin-bottom:30px;
+  }
+  .stage .big-letter{
+    font-family:'Baloo 2',cursive;
+    font-size:clamp(70px,18vw,140px);
+    font-weight:800;
+    color:var(--sun-yellow);
+    line-height:1;
+    text-shadow:0 6px 0 rgba(0,0,0,0.25);
+  }
+  .stage .big-emoji{font-size:clamp(50px,12vw,90px); margin:6px 0;}
+  .stage .big-word{
+    font-family:'Baloo 2',cursive;
+    font-size:clamp(20px,4vw,30px);
+    color:var(--chalk-white);
+  }
+  .stage .hint{color:#bcd9cd; font-weight:600; margin-top:8px; font-size:14px;}
+
+  /* ---------- Buttons general ---------- */
+  .pill-btn{
+    font-family:'Baloo 2',cursive;
+    border:none;
+    border-radius:50px;
+    padding:12px 26px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    color:#fff;
+    background:var(--coral);
+    box-shadow:0 5px 0 rgba(0,0,0,0.2);
+    transition:transform 0.15s ease;
+  }
+  .pill-btn:hover{transform:translateY(-2px);}
+  .pill-btn:active{transform:translateY(1px);}
+  .pill-btn.blue{background:var(--sky); color:#0c2e29;}
+  .pill-btn.purple{background:var(--grape);}
+  .pill-btn.orange{background:var(--tangerine); color:#3a2200;}
+  .pill-btn:focus-visible{outline:3px solid var(--chalk-white); outline-offset:2px;}
+
+  /* ---------- Counting ---------- */
+  .count-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(64px,1fr));
+    gap:10px;
+    margin-top:10px;
+  }
+  .num-chip{
+    background:var(--chalk-white);
+    color:var(--board-green);
+    border-radius:14px;
+    padding:10px 0;
+    text-align:center;
+    font-family:'Baloo 2',cursive;
+    font-weight:700;
+    font-size:20px;
+    cursor:pointer;
+    border:3px solid transparent;
+    box-shadow:0 4px 0 rgba(0,0,0,0.18);
+    transition:transform 0.15s ease;
+  }
+  .num-chip:hover{transform:translateY(-3px);}
+  .num-chip.active-num{background:var(--coral); color:#fff; border-color:#b73d3d;}
+  .num-chip:focus-visible{outline:3px solid var(--grape);}
+
+  .count-controls{
+    display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:16px 0 22px;
+  }
+
+  /* ---------- Tables (multiplication / addition) ---------- */
+  .table-select{
+    display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:22px;
+  }
+  .num-select-btn{
+    font-family:'Baloo 2',cursive;
+    width:48px; height:48px;
+    border-radius:50%;
+    border:3px solid var(--sun-yellow);
+    background:transparent;
+    color:var(--chalk-white);
+    font-weight:700;
+    font-size:18px;
+    cursor:pointer;
+  }
+  .num-select-btn.active-num{background:var(--sun-yellow); color:var(--board-green);}
+  .num-select-btn:focus-visible{outline:3px solid var(--sky);}
+
+  .math-mode-toggle{
+    display:flex; justify-content:center; gap:10px; margin-bottom:18px;
+  }
+
+  .equation-list{
+    max-width:420px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .equation-row{
+    background:var(--chalk-white);
+    color:var(--board-green);
+    border-radius:14px;
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-family:'Baloo 2',cursive;
+    font-size:22px;
+    font-weight:700;
+    cursor:pointer;
+    border:3px solid transparent;
+    box-shadow:0 4px 0 rgba(0,0,0,0.15);
+    transition:transform 0.15s ease;
+  }
+  .equation-row:hover{transform:translateX(4px);}
+  .equation-row .eq-icon{color:var(--coral); font-size:20px;}
+  .equation-row:focus-visible{outline:3px solid var(--grape);}
+  .answer-blank{
+    display:inline-block;
+    min-width:32px;
+    text-align:center;
+    border-bottom:3px dotted var(--grape);
+    color:var(--grape);
+  }
+  .answer-blank.revealed{
+    color:var(--coral);
+    border-bottom-style:solid;
+  }
+
+  /* ---------- Footer note ---------- */
+  footer{
+    text-align:center;
+    padding:24px;
+    color:#9fc4b6;
+    font-size:13px;
+    font-weight:600;
+  }
+
+  /* speaking pulse */
+  .speaking{
+    animation:pulse 0.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.06);}
+  }
+
+  @media (max-width:480px){
+    .alpha-grid{grid-template-columns:repeat(auto-fill, minmax(90px,1fr));}
+    .card .letter{font-size:30px;}
+    .card .emoji{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="frame-top">
+  <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+    <span class="lang-flag">🌐</span> <span id="langToggleLabel">English</span>
+  </button>
+  <div class="title-wrap">
+    <span class="chalk-title">📚 <span data-i18n="appTitleStart">Chote</span> <span class="star" data-i18n="appTitleStar">Sitare</span> 🌟</span>
+  </div>
+  <p class="subtitle" data-i18n="appSubtitle">Bachon ke liye ABC, Ginti aur Table — sun kar, dekh kar, seekho!</p>
+</div>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="alphabet">🔤 <span data-i18n="tabAbc">ABC</span></button>
+  <button class="tab-btn" data-tab="counting">🔢 <span data-i18n="tabCounting">Ginti</span></button>
+  <button class="tab-btn" data-tab="tables">✖️ <span data-i18n="tabTables">Table</span></button>
+  <button class="tab-btn" data-tab="addition">➕ <span data-i18n="tabAddition">Jod</span></button>
+</nav>
+
+<main>
+
+  <!-- ============ ALPHABET SECTION ============ -->
+  <section id="alphabet" class="active">
+    <div class="section-head">
+      <h2 data-i18n="alphaHeading">A se Z tak seekho</h2>
+      <p data-i18n="alphaSub">Kisi bhi letter par click karo aur suno!</p>
+    </div>
+
+    <div class="progress-row">
+      <div class="progress-pill"><span class="star">★</span> <span id="alphaProgress">0 / 26</span> <span data-i18n="learnedLabel">seekha gaya</span></div>
+      <button class="pill-btn blue" id="playAllBtn">▶️ <span data-i18n="playAllAlpha">Sab Sunao A-Z</span></button>
+      <button class="pill-btn orange" id="stopAllBtn">⏹ <span data-i18n="stopBtn">Roko</span></button>
+    </div>
+
+    <div class="stage" id="alphaStage">
+      <div class="big-letter" id="stageLetterChar">A</div>
+      <div class="big-emoji" id="stageEmoji">🍎</div>
+      <div class="big-word" id="stageWord">A for Apple</div>
+      <div class="hint" id="alphaHint" data-i18n="alphaHint">👆 Neeche kisi letter par click karo</div>
+    </div>
+
+    <div class="alpha-grid" id="alphaGrid"></div>
+  </section>
+
+  <!-- ============ COUNTING SECTION ============ -->
+  <section id="counting">
+    <div class="section-head">
+      <h2 data-i18n="countHeading">1 se 100 tak Ginti</h2>
+      <p data-i18n="countSub">Number par click karo, ya "Ginti Suno" daba kar lagataar suno!</p>
+    </div>
+
+    <div class="stage" id="countStage">
+      <div class="big-letter" id="stageNumber">1</div>
+      <div class="hint" id="countHint" data-i18n="countHint">👆 Kisi number par click karo</div>
+    </div>
+
+    <div class="count-controls">
+      <button class="pill-btn blue" id="playCountBtn">▶️ <span data-i18n="playCountBtn">1 se 100 Ginti Suno</span></button>
+      <button class="pill-btn orange" id="stopCountBtn">⏹ <span data-i18n="stopBtn2">Roko</span></button>
+    </div>
+
+    <div class="count-grid" id="countGrid"></div>
+  </section>
+
+  <!-- ============ MULTIPLICATION TABLE SECTION ============ -->
+  <section id="tables">
+    <div class="section-head">
+      <h2 data-i18n="tablesHeading">Pahade (Multiplication Table)</h2>
+      <p data-i18n="tablesSub">Number chuno (2 se 10 tak) aur asli school-style pahada suno — "ekam, dooni, tiya..."!</p>
+    </div>
+
+    <div class="table-select" id="tableSelect"></div>
+
+    <div class="count-controls">
+      <button class="pill-btn blue" id="playTableBtn">▶️ <span data-i18n="playTableBtn">Pura Pahada Sunao</span></button>
+      <button class="pill-btn orange" id="stopTableBtn">⏹ <span data-i18n="stopBtn3">Roko</span></button>
+    </div>
+
+    <div class="equation-list" id="tableList"></div>
+  </section>
+
+  <!-- ============ ADDITION SECTION ============ -->
+  <section id="addition">
+    <div class="section-head">
+      <h2 data-i18n="addHeading">Jod (Addition Table)</h2>
+      <p data-i18n="addSub">Sawal suno aur khud answer copy mein likho! Jawab check karne ke liye row ko 2 baar click karo (double-click).</p>
+    </div>
+
+    <div class="table-select" id="addSelect"></div>
+
+    <div class="count-controls">
+      <button class="pill-btn blue" id="playAddBtn">▶️ <span data-i18n="playAddBtn">Pura Jod Sunao</span></button>
+      <button class="pill-btn orange" id="stopAddBtn">⏹ <span data-i18n="stopBtn4">Roko</span></button>
+    </div>
+
+    <div class="equation-list" id="addList"></div>
+  </section>
+
+</main>
+
+<footer data-i18n="footerText">
+  Banaya gaya pyaar se ❤️ chote bachon ke liye — seekho, khelo, muskurao!
+</footer>
+
+<script>
+/* ===================== DATA ===================== */
+const alphaData = [
+  {l:'A', w:'Apple', e:'🍎'}, {l:'B', w:'Ball', e:'⚽'}, {l:'C', w:'Cat', e:'🐱'},
+  {l:'D', w:'Dog', e:'🐶'}, {l:'E', w:'Elephant', e:'🐘'}, {l:'F', w:'Fish', e:'🐟'},
+  {l:'G', w:'Goat', e:'🐐'}, {l:'H', w:'Hat', e:'🎩'}, {l:'I', w:'Ice cream', e:'🍦'},
+  {l:'J', w:'Juice', e:'🧃'}, {l:'K', w:'Kite', e:'🪁'}, {l:'L', w:'Lion', e:'🦁'},
+  {l:'M', w:'Mango', e:'🥭'}, {l:'N', w:'Nest', e:'🪺'}, {l:'O', w:'Orange', e:'🍊'},
+  {l:'P', w:'Parrot', e:'🦜'}, {l:'Q', w:'Queen', e:'👑'}, {l:'R', w:'Rabbit', e:'🐰'},
+  {l:'S', w:'Sun', e:'☀️'}, {l:'T', w:'Tiger', e:'🐯'}, {l:'U', w:'Umbrella', e:'☂️'},
+  {l:'V', w:'Van', e:'🚐'}, {l:'W', w:'Watch', e:'⌚'}, {l:'X', w:'Xylophone', e:'🎼'},
+  {l:'Y', w:'Yak', e:'🐂'}, {l:'Z', w:'Zebra', e:'🦓'}
+];
+
+const learnedSet = new Set();
+
+/* ===================== LANGUAGE / TRANSLATIONS ===================== */
+let currentLang = 'hi'; // 'hi' = Hindi (default), 'en' = English
+
+const translations = {
+  hi: {
+    appTitleStart: 'Chote',
+    appTitleStar: 'Sitare',
+    appSubtitle: 'Bachon ke liye ABC, Ginti aur Table — sun kar, dekh kar, seekho!',
+    tabAbc: 'ABC',
+    tabCounting: 'Ginti',
+    tabTables: 'Table',
+    tabAddition: 'Jod',
+    alphaHeading: 'A se Z tak seekho',
+    alphaSub: 'Kisi bhi letter par click karo aur suno!',
+    learnedLabel: 'seekha gaya',
+    playAllAlpha: 'Sab Sunao A-Z',
+    stopBtn: 'Roko', stopBtn2: 'Roko', stopBtn3: 'Roko', stopBtn4: 'Roko',
+    alphaHint: '👆 Neeche kisi letter par click karo',
+    countHeading: '1 se 100 tak Ginti',
+    countSub: 'Number par click karo, ya "Ginti Suno" daba kar lagataar suno!',
+    countHint: '👆 Kisi number par click karo',
+    playCountBtn: '1 se 100 Ginti Suno',
+    tablesHeading: 'Pahade (Multiplication Table)',
+    tablesSub: 'Number chuno (2 se 10 tak) aur asli school-style pahada suno — "ekam, dooni, tiya..."!',
+    playTableBtn: 'Pura Pahada Sunao',
+    addHeading: 'Jod (Addition Table)',
+    addSub: 'Sawal suno aur khud answer copy mein likho! Jawab check karne ke liye row ko 2 baar click karo (double-click).',
+    playAddBtn: 'Pura Jod Sunao',
+    footerText: 'Banaya gaya pyaar se ❤️ chote bachon ke liye — seekho, khelo, muskurao!',
+    countingNumPrefix: 'Yeh hai number',
+    langToggleShows: 'English' // label shown on the button = the language you'll SWITCH TO
+  },
+  en: {
+    appTitleStart: 'Little',
+    appTitleStar: 'Stars',
+    appSubtitle: 'ABC, Counting and Tables for kids — listen, watch and learn!',
+    tabAbc: 'ABC',
+    tabCounting: 'Counting',
+    tabTables: 'Tables',
+    tabAddition: 'Addition',
+    alphaHeading: 'Learn A to Z',
+    alphaSub: 'Click on any letter and listen!',
+    learnedLabel: 'learned',
+    playAllAlpha: 'Play All A-Z',
+    stopBtn: 'Stop', stopBtn2: 'Stop', stopBtn3: 'Stop', stopBtn4: 'Stop',
+    alphaHint: '👆 Click on any letter below',
+    countHeading: 'Counting 1 to 100',
+    countSub: 'Click a number, or press "Play Counting" to hear them all!',
+    countHint: '👆 Click on any number',
+    playCountBtn: 'Play Counting 1 to 100',
+    tablesHeading: 'Multiplication Tables',
+    tablesSub: 'Pick a number (2 to 10) and listen to its table!',
+    playTableBtn: 'Play Full Table',
+    addHeading: 'Addition Table',
+    addSub: 'Listen to the question and write the answer yourself! Double-click a row to check.',
+    playAddBtn: 'Play Full Addition',
+    footerText: 'Made with love ❤️ for little learners — learn, play, smile!',
+    countingNumPrefix: 'This is number',
+    langToggleShows: 'हिंदी'
+  }
+};
+
+function t(key){
+  return (translations[currentLang] && translations[currentLang][key]) || key;
+}
+
+function applyStaticTranslations(){
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+  document.getElementById('langToggleLabel').textContent = t('langToggleShows');
+  document.documentElement.lang = currentLang;
+}
+
+/* ===================== SPEECH SETUP ===================== */
+let femaleVoice = null;
+let hindiVoice = null;
+let speakQueueActive = false;
+let stopRequested = false;
+
+function pickFemaleVoice(){
+  const voices = window.speechSynthesis.getVoices();
+  if(!voices || voices.length===0) return null;
+  // Only ever pick an ENGLISH voice here — never fall back to a non-English voice,
+  // or English mode could end up speaking with a Hindi voice by accident.
+  const englishVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  if(englishVoices.length === 0) return null;
+  const preferredNames = ['female','samantha','zira','susan','google us english','victoria','karen','moira','tessa','fiona'];
+  let found = englishVoices.find(v => preferredNames.some(name => v.name.toLowerCase().includes(name)));
+  if(!found) found = englishVoices[0];
+  return found;
+}
+
+function pickHindiVoice(){
+  const voices = window.speechSynthesis.getVoices();
+  if(!voices || voices.length===0) return null;
+  // Only ever pick a HINDI voice here — never fall back to a non-Hindi voice,
+  // or Hindi mode could end up speaking with an English voice by accident.
+  let found = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi'));
+  if(!found) found = voices.find(v => v.name && v.name.toLowerCase().includes('hindi'));
+  return found || null;
+}
+
+function initVoices(){
+  femaleVoice = pickFemaleVoice();
+  hindiVoice = pickHindiVoice();
+}
+if('speechSynthesis' in window){
+  initVoices();
+  window.speechSynthesis.onvoiceschanged = initVoices;
+}
+
+function speak(text, { rate = 0.95, pitch = 1.25, onend = null, lang = 'en' } = {}){
+  if(!('speechSynthesis' in window)){
+    if(onend) onend();
+    return;
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  if(lang === 'hi'){
+    utter.lang = 'hi-IN';
+    if(hindiVoice){
+      utter.voice = hindiVoice;
+    }
+    // If no Hindi voice is installed, we deliberately do NOT set utter.voice at all
+    // (leaving it unset) so the browser picks a voice matching utter.lang = 'hi-IN'
+    // on its own, instead of silently reusing whatever English voice was set last.
+  } else {
+    utter.lang = 'en-US';
+    if(femaleVoice){
+      utter.voice = femaleVoice;
+    }
+  }
+  utter.rate = rate;
+  utter.pitch = pitch; // higher pitch -> sweeter / lovely tone
+  utter.volume = 1;
+  utter.onend = () => { if(onend) onend(); };
+  utter.onerror = () => { if(onend) onend(); };
+  window.speechSynthesis.speak(utter);
+}
+
+function stopSpeaking(){
+  stopRequested = true;
+  speakQueueActive = false;
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+  }
+}
+
+/* Speak a sequence of items one after another, calling onItem before each.
+   extraGapFn(item) can return additional milliseconds of pause after that item. */
+function speakSequence(items, { onItem = null, onDone = null, gap = 120, extraGapFn = null } = {}){
+  stopRequested = false;
+  speakQueueActive = true;
+  let i = 0;
+  function next(){
+    if(stopRequested || i >= items.length){
+      speakQueueActive = false;
+      if(!stopRequested && onDone) onDone();
+      return;
+    }
+    const item = items[i];
+    if(onItem) onItem(item, i);
+    speak(item.text, {
+      rate: item.rate ?? 0.95,
+      pitch: item.pitch ?? 1.25,
+      lang: item.lang ?? 'en',
+      onend: () => {
+        const extra = extraGapFn ? (extraGapFn(item) || 0) : 0;
+        i++;
+        setTimeout(next, gap + extra);
+      }
+    });
+  }
+  next();
+}
+
+/* ===================== TAB SWITCHING ===================== */
+const tabBtns = document.querySelectorAll('.tab-btn');
+const sections = document.querySelectorAll('main section');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    stopSpeaking();
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    sections.forEach(s => s.classList.remove('active'));
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ===================== ALPHABET SECTION ===================== */
+const alphaGrid = document.getElementById('alphaGrid');
+const stageLetterChar = document.getElementById('stageLetterChar');
+const stageEmoji = document.getElementById('stageEmoji');
+const stageWord = document.getElementById('stageWord');
+const alphaStage = document.getElementById('alphaStage');
+const alphaProgress = document.getElementById('alphaProgress');
+
+function updateAlphaProgress(){
+  alphaProgress.textContent = `${learnedSet.size} / 26`;
+}
+
+function renderAlphaGrid(){
+  alphaGrid.innerHTML = '';
+  alphaData.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.tabIndex = 0;
+    card.setAttribute('role','button');
+    card.setAttribute('aria-label', `${item.l} for ${item.w}`);
+    card.innerHTML = `
+      <div class="letter">${item.l}</div>
+      <div class="emoji">${item.e}</div>
+      <div class="word">${item.l} for ${item.w}</div>
+    `;
+    const activate = () => speakLetter(idx, card);
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', (e) => { if(e.key==='Enter' || e.key===' ') { e.preventDefault(); activate(); }});
+    alphaGrid.appendChild(card);
+  });
+}
+
+function speakLetter(idx, cardEl){
+  stopSpeaking();
+  const item = alphaData[idx];
+  stageLetterChar.textContent = item.l;
+  stageEmoji.textContent = item.e;
+  stageWord.textContent = `${item.l} for ${item.w}`;
+  alphaStage.classList.add('speaking');
+  if(cardEl){
+    cardEl.classList.add('learned');
+    learnedSet.add(item.l);
+    updateAlphaProgress();
+  }
+  const lang = currentLang === 'hi' ? 'hi' : 'en';
+  speak(`${item.l}.`, {
+    rate: 0.9, pitch: 1.3, lang,
+    onend: () => {
+      setTimeout(() => {
+        speak(`${item.l} for ${item.w}.`, {
+          rate: 0.9, pitch: 1.3, lang,
+          onend: () => alphaStage.classList.remove('speaking')
+        });
+      }, 1000);
+    }
+  });
+}
+
+document.getElementById('playAllBtn').addEventListener('click', () => {
+  stopSpeaking();
+  const cards = alphaGrid.querySelectorAll('.card');
+  const lang = currentLang === 'hi' ? 'hi' : 'en';
+  // Two speech steps per letter: first just the letter, then (after a pause) "X for Y".
+  const items = [];
+  alphaData.forEach((item, idx) => {
+    items.push({ text: `${item.l}.`, rate:0.9, pitch:1.3, lang, data:item, step:'letter', cardIdx:idx });
+    items.push({ text: `${item.l} for ${item.w}.`, rate:0.9, pitch:1.3, lang, data:item, step:'word', cardIdx:idx });
+  });
+  speakSequence(items, {
+    gap: 120,
+    onItem: (item) => {
+      if(item.step === 'letter'){
+        stageLetterChar.textContent = item.data.l;
+        stageEmoji.textContent = item.data.e;
+        stageWord.textContent = `${item.data.l} for ${item.data.w}`;
+        alphaStage.classList.add('speaking');
+        cards[item.cardIdx].classList.add('learned');
+        learnedSet.add(item.data.l);
+        updateAlphaProgress();
+      }
+    },
+    // Add an extra 1-second pause specifically between the letter step and the word step
+    extraGapFn: (item) => item.step === 'letter' ? 1000 : 0,
+    onDone: () => alphaStage.classList.remove('speaking')
+  });
+});
+document.getElementById('stopAllBtn').addEventListener('click', () => {
+  stopSpeaking();
+  alphaStage.classList.remove('speaking');
+});
+
+renderAlphaGrid();
+updateAlphaProgress();
+
+/* ===================== COUNTING SECTION ===================== */
+const countGrid = document.getElementById('countGrid');
+const stageNumber = document.getElementById('stageNumber');
+const countStage = document.getElementById('countStage');
+const countHint = document.getElementById('countHint');
+
+function renderCountGrid(){
+  countGrid.innerHTML = '';
+  for(let n=1; n<=100; n++){
+    const chip = document.createElement('div');
+    chip.className = 'num-chip';
+    chip.tabIndex = 0;
+    chip.textContent = n;
+    chip.setAttribute('role','button');
+    chip.setAttribute('aria-label', `Number ${n}`);
+    const activate = () => speakNumber(n, chip);
+    chip.addEventListener('click', activate);
+    chip.addEventListener('keydown', (e) => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); activate(); }});
+    countGrid.appendChild(chip);
+  }
+}
+
+function speakNumber(n, chipEl){
+  stopSpeaking();
+  stageNumber.textContent = n;
+  countHint.textContent = `${t('countingNumPrefix')} ${n}`;
+  countStage.classList.add('speaking');
+  document.querySelectorAll('.num-chip.active-num').forEach(c => c.classList.remove('active-num'));
+  if(chipEl) chipEl.classList.add('active-num');
+  if(currentLang === 'hi'){
+    speak(numberToHindiWord(n), { rate: 0.95, pitch: 1.25, lang:'hi', onend: () => countStage.classList.remove('speaking') });
+  } else {
+    speak(`${n}`, { rate: 0.95, pitch: 1.25, lang:'en', onend: () => countStage.classList.remove('speaking') });
+  }
+}
+
+document.getElementById('playCountBtn').addEventListener('click', () => {
+  stopSpeaking();
+  const chips = countGrid.querySelectorAll('.num-chip');
+  const items = [];
+  for(let n=1; n<=100; n++){
+    const text = currentLang === 'hi' ? numberToHindiWord(n) : `${n}`;
+    items.push({ text, rate:0.98, pitch:1.25, lang: currentLang, n });
+  }
+  speakSequence(items, {
+    gap: 80,
+    onItem: (item) => {
+      stageNumber.textContent = item.n;
+      countHint.textContent = `${t('countingNumPrefix')} ${item.n}`;
+      countStage.classList.add('speaking');
+      document.querySelectorAll('.num-chip.active-num').forEach(c => c.classList.remove('active-num'));
+      chips[item.n-1].classList.add('active-num');
+      chips[item.n-1].scrollIntoView({behavior:'smooth', block:'center'});
+    },
+    onDone: () => countStage.classList.remove('speaking')
+  });
+});
+document.getElementById('stopCountBtn').addEventListener('click', () => {
+  stopSpeaking();
+  countStage.classList.remove('speaking');
+});
+
+renderCountGrid();
+
+/* ===================== MULTIPLICATION TABLE SECTION ===================== */
+const tableSelect = document.getElementById('tableSelect');
+const tableList = document.getElementById('tableList');
+let currentTableNum = 2;
+
+// Traditional Hindi pahada words for each multiplier (1x to 10x)
+const pahadaWords = ['एकम','दूनी','तिया','चौक','पांजा','छक्का','सत्ता','अठ्ठा','नव्वा','दहाई'];
+
+function numberToHindiWord(n){
+  const words = ['शून्य','एक','दो','तीन','चार','पांच','छह','सात','आठ','नौ','दस',
+    'ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस',
+    'इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस',
+    'इकतीस','बत्तीस','तैंतीस','चौंतीस','पैंतीस','छत्तीस','सैंतीस','अड़तीस','उनतालीस','चालीस',
+    'इकतालीस','बयालीस','तैंतालीस','चौवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास',
+    'इक्यावन','बावन','तिरपन','चौवन','पचपन','छप्पन','सतावन','अट्ठावन','उनसठ','साठ',
+    'इकसठ','बासठ','तिरसठ','चौंसठ','पैंसठ','छियासठ','सड़सठ','अड़सठ','उनहत्तर','सत्तर',
+    'इकहत्तर','बहत्तर','तिहत्तर','चौहत्तर','पचहत्तर','छिहत्तर','सतहत्तर','अठहत्तर','उन्नासी','अस्सी',
+    'इक्यासी','बयासी','तिरासी','चौरासी','पचासी','छियासी','सत्तासी','अट्ठासी','नवासी','नब्बे',
+    'इक्यानवे','बानवे','तिरानवे','चौरानवे','पंचानवे','छियानवे','सत्तानवे','अट्ठानवे','निन्यानवे','सौ'];
+  return words[n] !== undefined ? words[n] : `${n}`;
+}
+
+function pahadaLineHindi(base, multiplier, result){
+  // e.g. "तीन एकम तीन", "तीन दूनी छह", "तीन तिया नौ"
+  return `${numberToHindiWord(base)} ${pahadaWords[multiplier-1]} ${numberToHindiWord(result)}`;
+}
+
+function tableLineSpeech(base, multiplier, result){
+  if(currentLang === 'hi'){
+    return { text: pahadaLineHindi(base, multiplier, result), lang:'hi', rate:0.85, pitch:1.2 };
+  }
+  return { text: `${base} times ${multiplier} is ${result}`, lang:'en', rate:0.92, pitch:1.2 };
+}
+
+function renderTableSelect(){
+  tableSelect.innerHTML = '';
+  for(let n=2; n<=10; n++){
+    const btn = document.createElement('button');
+    btn.className = 'num-select-btn' + (n===currentTableNum ? ' active-num' : '');
+    btn.textContent = n;
+    btn.addEventListener('click', () => {
+      stopSpeaking();
+      currentTableNum = n;
+      renderTableSelect();
+      renderTableList();
+    });
+    tableSelect.appendChild(btn);
+  }
+}
+
+function renderTableList(){
+  tableList.innerHTML = '';
+  for(let i=1; i<=10; i++){
+    const row = document.createElement('div');
+    row.className = 'equation-row';
+    row.tabIndex = 0;
+    const result = currentTableNum * i;
+    row.innerHTML = `<span>${currentTableNum} × ${i} = ${result}</span><span class="eq-icon">🔊</span>`;
+    const activate = () => {
+      stopSpeaking();
+      const sp = tableLineSpeech(currentTableNum, i, result);
+      speak(sp.text, { rate:sp.rate, pitch:sp.pitch, lang:sp.lang });
+    };
+    row.addEventListener('click', activate);
+    row.addEventListener('keydown', (e) => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); activate(); }});
+    tableList.appendChild(row);
+  }
+}
+
+document.getElementById('playTableBtn').addEventListener('click', () => {
+  stopSpeaking();
+  const rows = tableList.querySelectorAll('.equation-row');
+  const items = [];
+  for(let i=1; i<=10; i++){
+    const result = currentTableNum*i;
+    const sp = tableLineSpeech(currentTableNum, i, result);
+    items.push({ text: sp.text, rate:sp.rate, pitch:sp.pitch, lang:sp.lang, idx:i-1 });
+  }
+  speakSequence(items, {
+    gap: 200,
+    onItem: (item) => {
+      rows.forEach(r => r.style.outline = 'none');
+      rows[item.idx].style.outline = `3px solid var(--coral)`;
+      rows[item.idx].scrollIntoView({behavior:'smooth', block:'center'});
+    },
+    onDone: () => rows.forEach(r => r.style.outline = 'none')
+  });
+});
+document.getElementById('stopTableBtn').addEventListener('click', stopSpeaking);
+
+renderTableSelect();
+renderTableList();
+
+/* ===================== ADDITION TABLE SECTION ===================== */
+const addSelect = document.getElementById('addSelect');
+const addList = document.getElementById('addList');
+let currentAddNum = 2;
+
+function renderAddSelect(){
+  addSelect.innerHTML = '';
+  for(let n=2; n<=10; n++){
+    const btn = document.createElement('button');
+    btn.className = 'num-select-btn' + (n===currentAddNum ? ' active-num' : '');
+    btn.textContent = n;
+    btn.addEventListener('click', () => {
+      stopSpeaking();
+      currentAddNum = n;
+      renderAddSelect();
+      renderAddList();
+    });
+    addSelect.appendChild(btn);
+  }
+}
+
+function additionSpeech(base, addend){
+  if(currentLang === 'hi'){
+    return { text: `${numberToHindiWord(base)} jod ${numberToHindiWord(addend)}`, lang:'hi', rate:0.88, pitch:1.2 };
+  }
+  return { text: `${base} plus ${addend}`, lang:'en', rate:0.92, pitch:1.2 };
+}
+
+function renderAddList(){
+  addList.innerHTML = '';
+  for(let i=1; i<=10; i++){
+    const row = document.createElement('div');
+    row.className = 'equation-row';
+    row.tabIndex = 0;
+    const addend = currentAddNum * i;
+    const result = currentAddNum + addend;
+    row.dataset.revealed = 'false';
+    row.innerHTML = `<span>${currentAddNum} + ${addend} = <span class="answer-blank">?</span></span><span class="eq-icon">🔊</span>`;
+    const speakIt = () => {
+      stopSpeaking();
+      const sp = additionSpeech(currentAddNum, addend);
+      speak(sp.text, { rate:sp.rate, pitch:sp.pitch, lang:sp.lang });
+    };
+    const revealAnswer = () => {
+      if(row.dataset.revealed === 'false'){
+        row.dataset.revealed = 'true';
+        const blank = row.querySelector('.answer-blank');
+        blank.textContent = result;
+        blank.classList.add('revealed');
+      }
+    };
+    row.addEventListener('click', speakIt);
+    row.addEventListener('keydown', (e) => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); speakIt(); }});
+    // long-press / double-click reveals the answer for self-checking
+    row.addEventListener('dblclick', revealAnswer);
+    let pressTimer = null;
+    row.addEventListener('touchstart', () => { pressTimer = setTimeout(revealAnswer, 600); });
+    row.addEventListener('touchend', () => { clearTimeout(pressTimer); });
+    addList.appendChild(row);
+  }
+}
+
+document.getElementById('playAddBtn').addEventListener('click', () => {
+  stopSpeaking();
+  const rows = addList.querySelectorAll('.equation-row');
+  const items = [];
+  for(let i=1; i<=10; i++){
+    const addend = currentAddNum*i;
+    const sp = additionSpeech(currentAddNum, addend);
+    items.push({ text: sp.text, rate:sp.rate, pitch:sp.pitch, lang:sp.lang, idx:i-1 });
+  }
+  speakSequence(items, {
+    gap: 1400,
+    onItem: (item) => {
+      rows.forEach(r => r.style.outline = 'none');
+      rows[item.idx].style.outline = `3px solid var(--coral)`;
+      rows[item.idx].scrollIntoView({behavior:'smooth', block:'center'});
+    },
+    onDone: () => rows.forEach(r => r.style.outline = 'none')
+  });
+});
+document.getElementById('stopAddBtn').addEventListener('click', stopSpeaking);
+
+renderAddSelect();
+renderAddList();
+
+/* ===================== LANGUAGE TOGGLE ===================== */
+function setLanguage(lang){
+  stopSpeaking();
+  currentLang = lang;
+  applyStaticTranslations();
+  // Re-render the dynamic stage hint texts to match the new language
+  countHint.textContent = t('countHint');
+  document.querySelectorAll('.hint').forEach(h => {
+    if(h.id === 'alphaHint') h.textContent = t('alphaHint');
+  });
+}
+
+document.getElementById('langToggle').addEventListener('click', () => {
+  setLanguage(currentLang === 'hi' ? 'en' : 'hi');
+});
+
+// Apply Hindi as the default language on first load
+applyStaticTranslations();
+
+</script>
+</body>
+</html>
